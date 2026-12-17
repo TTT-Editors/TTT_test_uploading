@@ -539,6 +539,27 @@ on_actions = {
 					}
 				}
 			}
+
+			#NAT Won
+			if = {
+				limit = {
+					ROOT = { tag = NAB }
+					FROM = { tag = NAT }
+					has_global_flag = NAT_final_battle_started
+					NOT = { has_global_flag = NAT_final_battle_over }
+				}
+				set_global_flag = special_peace_not_annex
+				set_global_flag = NAT_abyss_defeated
+				set_global_flag = NAT_final_battle_over
+				NAB = {
+					white_peace = NAT
+					every_owned_state = {
+						NAT = {
+							transfer_state = PREV
+						}
+					}
+				}
+			}
 			
 			#default
 			if = {

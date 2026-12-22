@@ -96,7 +96,7 @@ NAT_abyss_pressure = {
 			NOT = { has_global_flag = NAT_final_battle_over }
 			NOT = { has_global_flag = NAT_final_battle_failed }
 		}
-		days_mission_timeout = 1700
+		days_mission_timeout = 2000
 		is_good = no
 		cancel_trigger = {
 			OR = {
@@ -334,7 +334,6 @@ NAT_abyss_pressure = {
 		days_re_enable = 90
 		available = { has_country_flag = NAT_capitano_arrived }
 		complete_effect = {
-			add_popularity = { ideology = national_socialism popularity = 0.01 }
 			add_popularity = {
 				ideology = national_socialism
 				popularity = 0.03
@@ -464,14 +463,17 @@ NAT_abyss_pressure = {
 		cost = 150
 		fire_only_once = yes
 		available = {
-			check_variable = { NAT_abyss_growth_interval < 90 }
+			OR = {
+				has_completed_focus = NAT_phase2_quick_expel
+				has_completed_focus = NAT_phase2_protracted_war
+			}
 			has_political_power > 150
 		}
 		complete_effect = {
 			add_political_power = -150
 			add_to_variable = { NAT_abyss_growth_interval = 30  tooltip = NAT_abyss_growth_interval_change_tt }
 		}
-		ai_will_do = { factor = 0 }
+		ai_will_do = { factor = 100 }
 	}
 	
 	# 12 给部族发放武器

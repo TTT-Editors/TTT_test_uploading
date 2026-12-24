@@ -1256,6 +1256,16 @@ increase_state_category = {
 
 	if = {
 		limit = {
+			has_state_category = small_island
+		}
+		set_state_category = large_island
+		effect_tooltip = {
+			add_extra_state_shared_building_slots = 1
+		}
+	}
+
+	if = {
+		limit = {
 			OR = {
 				has_state_category = wasteland
 				has_state_category = enclave
@@ -1362,6 +1372,21 @@ store_core_states_on_game_start = { #Should be called from history file
 				array = core_states_at_game_start
 				value = PREV
 			}
+		}
+	}
+}
+
+add_random_stat_to_general = {
+	custom_effect_tooltip = add_random_stat_to_general_tt
+	hidden_effect = {
+		random_list = {
+			log = yes  
+			seed = random 
+
+			1 = { add_attack = 1 }
+			1 = { add_defense = 1 } 
+			1 = { add_planning = 1 } 
+			1 = { add_logistics = 1 }
 		}
 	}
 }

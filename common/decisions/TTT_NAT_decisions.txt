@@ -1004,6 +1004,7 @@ NAT_post_war_cleanup = {
 			add_political_power = -25
 			add_equipment_to_stockpile = { type = infantry_equipment amount = -800 }
 			NAT_remove_random_abyss_breach = yes
+			NAT_leyline_recovery = { PRESSURE = -6 REGION = -4 }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1018,6 +1019,7 @@ NAT_post_war_cleanup = {
 		complete_effect = {
 			add_command_power = -25
 			NAT_remove_random_abyss_breach = yes
+			NAT_leyline_recovery = { PRESSURE = -4 REGION = -3 }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1032,6 +1034,8 @@ NAT_post_war_cleanup = {
 		complete_effect = {
 			add_political_power = -75
 			NAT_remove_random_abyss_breach = yes
+			NAT_leyline_recovery = { PRESSURE = -5 REGION = -3 }
+			NAT_leyline_monthly_recovery = { RATE = -0.1 }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1044,6 +1048,10 @@ NAT_post_war_cleanup = {
 			NOT = { NAT_has_abyss_breach_state = yes }
 		}
 		complete_effect = {
+			set_country_flag = NAT_cleanup_declare_done
+			clr_country_flag = NAT_post_war_cleanup_open
+			set_variable = { NAT_abyss_pressure = 0 }
+			NAT_refresh_abyss_penalties = yes
 			set_global_flag = NAT_abyss_mechanic_abandoned
 			country_event = { id = NAT_war_events.210 }
 		}

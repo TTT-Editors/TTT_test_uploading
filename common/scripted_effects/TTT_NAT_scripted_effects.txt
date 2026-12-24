@@ -54,12 +54,16 @@ NAT_monthly_abyss_growth = {
 		add_to_variable = { NAT_abyss_pressure = 1 }
 		clamp_variable = { var = NAT_abyss_pressure min = 0 max = 100 }
 	}
+	NAT_refresh_abyss_penalties = yes
+}
+
+NAT_refresh_abyss_penalties = {
+	clamp_variable = { var = NAT_abyss_pressure min = 0 max = 100 }
 	# 更新深渊侵蚀给国家的惩罚变量
 	set_variable = { NAT_abyss_pressure_penalty = NAT_abyss_pressure }
 	multiply_variable = { var = NAT_abyss_pressure_penalty value = -0.003 }
 	set_variable = { NAT_abyss_pressure_consumer = NAT_abyss_pressure }
 	multiply_variable = { var = NAT_abyss_pressure_consumer value = 0.01 }
-	clamp_variable = { var = NAT_abyss_pressure min = 0 max = 100 }
 }
 
 # 给一个随机的纳塔非首都省份添加深渊裂口
@@ -67,7 +71,8 @@ NAT_spawn_random_abyss_breach = {
 	random_owned_state = {
 		limit = {
 			NOT = { state = 331 }
-			is_ttt_island_state = no
+			impassable = no
+		is_ttt_island_state = no
 			NOT = { has_dynamic_modifier = { modifier = NAT_abyss_breach_modifier } }
 		}
 		set_state_flag = NAT_abyss_breach
@@ -82,7 +87,8 @@ NAT_spawn_random_abyss_breach = {
 # 移除一个随机深渊裂口
 NAT_remove_random_abyss_breach = {
 	random_owned_state = {
-		limit = { has_dynamic_modifier = { modifier = NAT_abyss_breach_modifier } }
+		limit = { has_state_flag = NAT_abyss_breach }
+		clr_state_flag = NAT_post_war_cleanup_target
 		clr_state_flag = NAT_abyss_breach
 		set_demilitarized_zone = no
 		remove_dynamic_modifier = { modifier = NAT_abyss_breach_modifier }
@@ -129,6 +135,7 @@ NAT_spawn_natlan_abyss = {
 			has_state_flag = NAT_abyss_breach
 			#{ has_dynamic_modifier = { modifier = NAT_abyss_breach_modifier } }
 		}
+		set_demilitarized_zone = no
 		add_core_of = NAB
 		NAB = {	transfer_state = PREV }
 	}
@@ -172,7 +179,7 @@ NAT_spawn_natlan_abyss = {
 	news_event = { id = NAT_news_events.20 }
 }
 
-# NAB按每个州工业与人力刷兵
+# NAB每个可通行的裂口州部署一个步兵师和一个骑兵师
 NAT_spawn_abyss_army = {
 	division_template = {
 		name = "Abyss Infantry"
@@ -200,12 +207,17 @@ NAT_spawn_abyss_army = {
 		}
 	}
 	every_owned_state = {
+		limit = { impassable = no }
 		create_unit = {
-			division = "name = \"Abyss Infantry\" division_template = \"Abyss Infantry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			division = "division_template = \"Abyss Infantry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			owner = NAB
+			allow_spawning_on_enemy_provs = yes
 			count = 1
 		}
 		create_unit = {
-			division = "name = \"Abyss Cavalry\" division_template = \"Abyss Cavalry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			division = "division_template = \"Abyss Cavalry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			owner = NAB
+			allow_spawning_on_enemy_provs = yes
 			count = 1
 		}
 	}
@@ -215,6 +227,7 @@ NAT_spawn_abyss_army = {
 
 # 决战胜利后清理深渊裂口决议组开关
 NAT_open_post_war_cleanup = {
+	set_global_flag = NAT_abyss_defeated
 	set_global_flag = NAT_final_battle_won
 	set_country_flag = NAT_post_war_cleanup_open
 	remove_ideas = NAT_idea_abyss_frontline
@@ -303,29 +316,82 @@ NAT_regional_abyss_corruption_change = {
 			multiply_variable = { var = nat_regional_corruption_actual_change^j value = 2 }
 		}
 		
-		#添加基础值
-		add_to_variable = { nat_regional_corruption_actual_change^j = nat_regional_corruption_base_change^j }
-		
-		#三个地区需要额外设置
 		if = {
-			limit = { check_variable = { j = 1 } }
-			add_to_variable = { nat_regional_corruption_actual_change^j = -0.5 }
+			limit = { has_global_flag = NAT_abyss_defeated }
+			# 清除战时积累的正增长，保留负修正和圣火压制。
+			clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+			add_to_variable = { nat_regional_corruption_actual_change^j = -1 }
 		}
-		
-		if = {
-			limit = {
-				check_variable = { j = 0 }
-				NOT = { has_country_flag = NAT_has_luanched_counterattack }
+		else = {
+			#三个地区需要额外设置
+			if = {
+				limit = { check_variable = { j = 1 } }
+				add_to_variable = { nat_regional_corruption_actual_change^j = -0.5 }
 			}
-			add_to_variable = { nat_regional_corruption_actual_change^j = 0.2 }
+			
+			if = {
+				limit = {
+					check_variable = { j = 0 }
+					NOT = { has_country_flag = NAT_has_luanched_counterattack }
+				}
+				add_to_variable = { nat_regional_corruption_actual_change^j = 0.2 }
+			}
+			
+			if = {
+				limit = { check_variable = { j = 3 } }
+				add_to_variable = { nat_regional_corruption_actual_change^j = 0.6 }
+			}
 		}
-		
-		if = {
-			limit = { check_variable = { j = 3 } }
-			add_to_variable = { nat_regional_corruption_actual_change^j = 0.6 }
-		}
+		add_to_variable = { nat_regional_corruption_actual_change^j = nat_regional_corruption_base_change^j }
 	}
 	
+	if = {
+		limit = { has_global_flag = NAT_abyss_defeated }
+		add_to_variable = { NAT_abyss_pressure = -2 }
+		NAT_refresh_abyss_penalties = yes
+	}
+	else = { NAT_spread_leyline_corruption = yes }
+
+	for_loop_effect = {
+		start = 0
+		end = 7
+		value = j
+		
+		add_to_variable = { nat_regional_corruption^j = nat_regional_corruption_actual_change^j }
+		clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+		
+		NAT_refresh_leyline_frame = yes
+	}
+}
+
+NAT_refresh_leyline_frame = {
+	#GUI中的视觉变化
+	if = {
+		limit = { check_variable = { nat_regional_corruption^j > 95 } }
+		set_variable = { nat_regional_corruption_frame^j = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { nat_regional_corruption^j > 75 } }
+		set_variable = { nat_regional_corruption_frame^j = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { nat_regional_corruption^j > 50 } }
+		set_variable = { nat_regional_corruption_frame^j = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { nat_regional_corruption^j > 25 } }
+		set_variable = { nat_regional_corruption_frame^j = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { nat_regional_corruption^j > 5 } }
+		set_variable = { nat_regional_corruption_frame^j = 2 }
+	}
+	else = {
+		set_variable = { nat_regional_corruption_frame^j = 1 }
+	}
+}
+
+NAT_spread_leyline_corruption = {
 	#侵蚀过高的地脉会向周边传播，侵蚀过低的地脉会修复周边的地脉
 	#区域地脉侵蚀度及其对应的效果：0-5，每月修复周边0.25；6-25，每月修复周边0.25；51-75，每月侵蚀周边0.25；76-95，每月侵蚀周边0.5；96-100，每月侵蚀周边1
 	#相邻关系：0与1、6相邻；1与0、2、5、6相邻；2与1、3、5、6相邻；3与2、5相邻；4与5相邻；5与1、2、3、4相邻；6与0、1、2相邻
@@ -583,38 +649,41 @@ NAT_regional_abyss_corruption_change = {
 		add_to_variable = { nat_regional_corruption_actual_change^1 = -0.25 }
 		add_to_variable = { nat_regional_corruption_actual_change^2 = -0.25 }
 	}
-	
-	for_loop_effect = {
-		start = 0
-		end = 7
-		value = j
-		
-		add_to_variable = { nat_regional_corruption^j = nat_regional_corruption_actual_change^j }
-		clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
-		
-		#GUI中的视觉变化
-		if = {
-			limit = { check_variable = { nat_regional_corruption^j > 95 } }
-			set_variable = { nat_regional_corruption_frame^j = 6 }
-		}
-		else_if = {
-			limit = { check_variable = { nat_regional_corruption^j > 75 } }
-			set_variable = { nat_regional_corruption_frame^j = 5 }
-		}
-		else_if = {
-			limit = { check_variable = { nat_regional_corruption^j > 50 } }
-			set_variable = { nat_regional_corruption_frame^j = 4 }
-		}
-		else_if = {
-			limit = { check_variable = { nat_regional_corruption^j > 25 } }
-			set_variable = { nat_regional_corruption_frame^j = 3 }
-		}
-		else_if = {
-			limit = { check_variable = { nat_regional_corruption^j > 5 } }
-			set_variable = { nat_regional_corruption_frame^j = 2 }
-		}
-		else = {
-			set_variable = { nat_regional_corruption_frame^j = 1 }
+}
+
+# 国家作用域，数值为有符号增量。
+NAT_leyline_recovery = {
+	add_to_variable = { NAT_abyss_pressure = $PRESSURE$ tooltip = NAT_abyss_pressure_change_tt }
+	effect_tooltip = {
+		set_temp_variable = { modifier_change_tt = $REGION$ tooltip = nat_corruption_all_change_tt }
+	}
+	hidden_effect = {
+		NAT_refresh_abyss_penalties = yes
+		for_loop_effect = {
+			start = 0
+			end = 7
+			value = j
+			add_to_variable = { nat_regional_corruption^j = $REGION$ }
+			clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+			NAT_refresh_leyline_frame = yes
 		}
 	}
+}
+
+NAT_leyline_monthly_recovery = {
+	hidden_effect = {
+		for_loop_effect = {
+			start = 0
+			end = 7
+			value = j
+			clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+		}
+	}
+	add_to_variable = { nat_regional_corruption_base_change^0 = $RATE$ tooltip = NAT_regional_base_change_0_tt }
+	add_to_variable = { nat_regional_corruption_base_change^1 = $RATE$ tooltip = NAT_regional_base_change_1_tt }
+	add_to_variable = { nat_regional_corruption_base_change^2 = $RATE$ tooltip = NAT_regional_base_change_2_tt }
+	add_to_variable = { nat_regional_corruption_base_change^3 = $RATE$ tooltip = NAT_regional_base_change_3_tt }
+	add_to_variable = { nat_regional_corruption_base_change^4 = $RATE$ tooltip = NAT_regional_base_change_4_tt }
+	add_to_variable = { nat_regional_corruption_base_change^5 = $RATE$ tooltip = NAT_regional_base_change_5_tt }
+	add_to_variable = { nat_regional_corruption_base_change^6 = $RATE$ tooltip = NAT_regional_base_change_6_tt }
 }

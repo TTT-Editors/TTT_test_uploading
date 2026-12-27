@@ -37,42 +37,56 @@ on_actions = {
 	on_monthly_NAT = {
 		effect = {
 			NAT = {
+				# 旧档只补回归身份，不重发国策数值奖励。
 				if = {
-					limit = { 
-						has_country_flag = NAT_temp_save_flag
-					}	
+					limit = {
+						has_completed_focus = NAT_uw_mil_6
+						NOT = { has_country_flag = NAT_xbalanque_returned }
+					}
+					NAT_return_xbalanque = yes
+				}
+				if = {
+					limit = {
+						has_global_flag = NAT_final_battle_won
+						NOT = { has_global_flag = NAT_final_battle_failed }
+					}
+					if = {
+						limit = { NOT = { has_global_flag = NAT_abyss_defeated } }
+						set_global_flag = NAT_abyss_defeated
+					}
+					if = {
+						limit = {
+							has_global_flag = NAT_abyss_mechanic_abandoned
+							NOT = { has_country_flag = NAT_cleanup_declare_done }
+						}
+						set_country_flag = NAT_cleanup_declare_done
+						clr_country_flag = NAT_post_war_cleanup_open
+					}
+					else_if = {
+						limit = {
+							NOT = { has_global_flag = NAT_abyss_mechanic_abandoned }
+							NOT = { has_country_flag = NAT_cleanup_declare_done }
+							NOT = { has_country_flag = NAT_post_war_cleanup_open }
+						}
+						set_country_flag = NAT_post_war_cleanup_open
+					}
+				}
+				if = {
+					limit = { has_country_flag = NAT_temp_save_flag }
+					# 暂时压制替代地区自然结算，但不打断战后全国恢复。
+					if = {
+						limit = { has_global_flag = NAT_abyss_defeated }
+						add_to_variable = { NAT_abyss_pressure = -2 }
+						NAT_refresh_abyss_penalties = yes
+					}
 					for_loop_effect = {
 						start = 0
 						end = 7
 						value = j
-						
+						set_variable = { nat_regional_corruption_actual_change^j = -5 }
 						add_to_variable = { nat_regional_corruption^j = -5 }
 						clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
-						
-						#GUI中的视觉变化
-						if = {
-							limit = { check_variable = { nat_regional_corruption^j > 95 } }
-							set_variable = { nat_regional_corruption_frame^j = 6 }
-						}
-						else_if = {
-							limit = { check_variable = { nat_regional_corruption^j > 75 } }
-							set_variable = { nat_regional_corruption_frame^j = 5 }
-						}
-						else_if = {
-							limit = { check_variable = { nat_regional_corruption^j > 50 } }
-							set_variable = { nat_regional_corruption_frame^j = 4 }
-						}
-						else_if = {
-							limit = { check_variable = { nat_regional_corruption^j > 25 } }
-							set_variable = { nat_regional_corruption_frame^j = 3 }
-						}
-						else_if = {
-							limit = { check_variable = { nat_regional_corruption^j > 5 } }
-							set_variable = { nat_regional_corruption_frame^j = 2 }
-						}
-						else = {
-							set_variable = { nat_regional_corruption_frame^j = 1 }
-						}
+						NAT_refresh_leyline_frame = yes
 					}
 					clr_country_flag = NAT_temp_save_flag
 				}

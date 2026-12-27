@@ -209,16 +209,16 @@ NAT_spawn_abyss_army = {
 	every_owned_state = {
 		limit = { impassable = no }
 		create_unit = {
-			division = "division_template = \"Abyss Infantry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			division = "division_template = \"Abyss Infantry\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
 			owner = NAB
 			allow_spawning_on_enemy_provs = yes
-			count = 1
+			count = 2
 		}
 		create_unit = {
-			division = "division_template = \"Abyss Cavalry\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.7"
+			division = "division_template = \"Abyss Cavalry\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
 			owner = NAB
 			allow_spawning_on_enemy_provs = yes
-			count = 1
+			count = 2
 		}
 	}
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
@@ -227,6 +227,7 @@ NAT_spawn_abyss_army = {
 
 # 决战胜利后清理深渊裂口决议组开关
 NAT_open_post_war_cleanup = {
+	set_global_flag = NAT_abyss_natural_growth_stopped
 	set_global_flag = NAT_abyss_defeated
 	set_global_flag = NAT_final_battle_won
 	set_country_flag = NAT_post_war_cleanup_open
@@ -651,39 +652,23 @@ NAT_spread_leyline_corruption = {
 	}
 }
 
-# 国家作用域，数值为有符号增量。
-NAT_leyline_recovery = {
-	add_to_variable = { NAT_abyss_pressure = $PRESSURE$ tooltip = NAT_abyss_pressure_change_tt }
-	effect_tooltip = {
-		set_temp_variable = { modifier_change_tt = $REGION$ tooltip = nat_corruption_all_change_tt }
-	}
-	hidden_effect = {
-		NAT_refresh_abyss_penalties = yes
-		for_loop_effect = {
-			start = 0
-			end = 7
-			value = j
-			add_to_variable = { nat_regional_corruption^j = $REGION$ }
-			clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
-			NAT_refresh_leyline_frame = yes
+# 人物已由国家历史注册。完成地脉核心突击后开放元帅及领袖身份。
+NAT_return_xbalanque = {
+	if = {
+		limit = {
+			has_character = NAT_Xbalanque
+			NOT = { has_country_flag = NAT_xbalanque_returned }
+		}
+		set_country_flag = NAT_xbalanque_returned
+		add_country_leader_role = {
+			character = NAT_Xbalanque
+			promote_leader = no
+			country_leader = {
+				ideology = esotericism_subtype
+				traits = { NAT_first_flame }
+				expire = "2025.2.11.22"
+				desc = NAT_Xbalanque_desc
+			}
 		}
 	}
-}
-
-NAT_leyline_monthly_recovery = {
-	hidden_effect = {
-		for_loop_effect = {
-			start = 0
-			end = 7
-			value = j
-			clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
-		}
-	}
-	add_to_variable = { nat_regional_corruption_base_change^0 = $RATE$ tooltip = NAT_regional_base_change_0_tt }
-	add_to_variable = { nat_regional_corruption_base_change^1 = $RATE$ tooltip = NAT_regional_base_change_1_tt }
-	add_to_variable = { nat_regional_corruption_base_change^2 = $RATE$ tooltip = NAT_regional_base_change_2_tt }
-	add_to_variable = { nat_regional_corruption_base_change^3 = $RATE$ tooltip = NAT_regional_base_change_3_tt }
-	add_to_variable = { nat_regional_corruption_base_change^4 = $RATE$ tooltip = NAT_regional_base_change_4_tt }
-	add_to_variable = { nat_regional_corruption_base_change^5 = $RATE$ tooltip = NAT_regional_base_change_5_tt }
-	add_to_variable = { nat_regional_corruption_base_change^6 = $RATE$ tooltip = NAT_regional_base_change_6_tt }
 }

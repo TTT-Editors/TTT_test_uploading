@@ -67,7 +67,21 @@ focus_tree = {
 		x = 9 y = 3
 		prerequisite = { focus = NAT_crisis_rescue_prep }
 		completion_reward = {
-			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
+			add_to_variable = { NAT_abyss_pressure = -4 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			set_country_flag = NAT_daily_abyss_detection_unlocked
 			unlock_decision_tooltip = {	decision = NAT_daily_abyss_detection }
 		}
@@ -274,6 +288,20 @@ focus_tree = {
 		prerequisite = { focus = NAT_crisis_save_kachina }
 		completion_reward = {
 			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -8 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -8 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 	}
 	focus = {
@@ -379,6 +407,22 @@ focus_tree = {
 			add_to_variable = { NAT_final_battle_morale = 0.1 tooltip = army_morale_factor_tt }
 			add_to_variable = { NAT_sacred_flame_growth_interval = -10 tooltip = NAT_sacred_flame_growth_interval_change_tt }
 			country_event = { id = NAT_crisis_events.20 }
+
+			add_to_variable = { NAT_abyss_pressure = -15 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -25 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -25 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 	}
 
@@ -607,6 +651,7 @@ focus_tree = {
 		}
 		mutually_exclusive = { focus = NAT_phase2_war_economy }
 		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 3 }
 			add_ideas = NAT_idea_rebuild_homes
 		}
 	}
@@ -659,7 +704,7 @@ focus_tree = {
 		}
 		mutually_exclusive = { focus = NAT_phase2_quick_expel }
 		completion_reward = {
-			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
+			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 			NAT_strengthen_frontline_idea = yes
@@ -777,6 +822,20 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_to_variable = { NAT_abyss_pressure = -3 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 	}
 	focus = {
@@ -797,6 +856,7 @@ focus_tree = {
 			focus = NAT_phase2_people_livelihood
 		}
 		completion_reward = {
+			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
 			add_ideas = NAT_idea_core_defense
 		}
 	}
@@ -918,6 +978,7 @@ focus_tree = {
 		prerequisite = { focus = NAT_gw_army_4 }
 		available = { NAB = { exists = yes } }
 		completion_reward = {
+			custom_effect_tooltip = NAT_varesa_and_chasca_available_tt
 			set_country_flag = NAT_varesa_available
 			set_country_flag = NAT_chasca_available
 		}
@@ -972,11 +1033,57 @@ focus_tree = {
 			if = {
 				limit = { has_completed_focus = NAT_phase2_total_mobilization }
 				set_country_flag = NAT_militia_mobilization_unlocked
+				division_template = {
+					name = "Natlan Abyss War Milita"
+					role = militias	
+					regiments = {
+						militia = { x = 0 y = 0 }
+						militia = { x = 0 y = 1 }
+					}
+				}
+				every_owned_state = {
+					limit = { impassable = no }
+					create_unit = {
+						division = "division_template = \"Natlan Abyss War Milita\" start_experience_factor = 0 start_equipment_factor = 0.6 start_manpower_factor = 0.8"
+						owner = NAT
+						allow_spawning_on_enemy_provs = yes
+						count = 2
+					}
+				}
 			}
 			if = {
 				limit = { has_completed_focus = NAT_phase2_elite_army }
 				set_country_flag = NAT_elite_training_unlocked
+				division_template = {
+					name = "Natlan Abyss War Infantry"
+					role = infantry	
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 1 y = 3 }
+					}
+	
+					support = {
+						engineer = { x = 0 y = 0 }
+	    				recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
+				}
+				331 = {
+					create_unit = {
+						division = "division_template = \"Natlan Abyss War Milita\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = NAT
+						allow_spawning_on_enemy_provs = yes
+						count = 6
+					}
+				}
 			}
+			add_manpower = 50000
 		}
 	}
 	focus = {
@@ -1430,7 +1537,21 @@ focus_tree = {
 		x = 18 y = 9
 		available = { has_global_flag = NAT_abyss_defeated }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -6 REGION = -4 }
+			add_to_variable = { NAT_abyss_pressure = -6 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -4 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -4 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			add_political_power = 200
 		}
 	}
@@ -1449,7 +1570,21 @@ focus_tree = {
 		x = 21 y = 10
 		prerequisite = { focus = NAT_uw_admin_3 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -4 REGION = -5 } 
+			add_to_variable = { NAT_abyss_pressure = -4 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			custom_effect_tooltip = NAT_strengthen_decision_NAT_daily_abyss_detection_tt
 			hidden_effect = { set_country_flag = NAT_uw_admin_4_unlocked }
 		}
@@ -1469,13 +1604,54 @@ focus_tree = {
 		x = 21 y = 11
 		prerequisite = { focus = NAT_uw_admin_4 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -5 REGION = -5 }
-			NAT_leyline_monthly_recovery = { RATE = -0.3 }
+			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
+			hidden_effect = {
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+				}
+			}
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.3 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.3 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.3 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.3 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.3 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.3 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.3 tooltip = NAT_regional_base_change_6_tt }
 			if = {
 				limit = {
 					has_country_flag = NAT_draw_leyline_map_done_flag
 				}
-				NAT_leyline_recovery = { PRESSURE = 0 REGION = -25 }
+				effect_tooltip = {
+					set_temp_variable = { modifier_change_tt = -25 tooltip = nat_corruption_all_change_tt }
+				}
+				hidden_effect = {
+					NAT_refresh_abyss_penalties = yes
+					for_loop_effect = {
+						start = 0
+						end = 7
+						value = j
+						add_to_variable = { nat_regional_corruption^j = -25 }
+						clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+						NAT_refresh_leyline_frame = yes
+					}
+				}
 			}
 		}
 	}
@@ -1582,7 +1758,21 @@ focus_tree = {
 		x = 14 y = 14
 		prerequisite = { focus = NAT_uw_ind_2 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -2 REGION = -3 }
+			add_to_variable = { NAT_abyss_pressure = -2 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			every_owned_state = {
 				display_individual_scopes = yes
 				random_select_amount = 6
@@ -1639,8 +1829,36 @@ focus_tree = {
 		prerequisite = { focus = NAT_uw_ind_4 }
 		prerequisite = { focus = NAT_uw_ind_5 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -4 REGION = -4 }
-			NAT_leyline_monthly_recovery = { RATE = -0.2 } 
+			add_to_variable = { NAT_abyss_pressure = -4 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -4 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -4 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
+			hidden_effect = {
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+				}
+			}
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.2 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.2 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.2 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.2 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.2 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.2 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.2 tooltip = NAT_regional_base_change_6_tt }
 			TTT_industrial_development_upgrade = yes
 		}
 	}
@@ -1663,7 +1881,21 @@ focus_tree = {
 		completion_reward = { 
 			add_manpower = -20000
 			
-			NAT_leyline_recovery = { PRESSURE = -20 REGION = -15 }
+			add_to_variable = { NAT_abyss_pressure = -20 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -15 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -15 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 	}
 	focus = {
@@ -1744,8 +1976,36 @@ focus_tree = {
 		x = 22 y = 13
 		prerequisite = { focus = NAT_uw_mil_2 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -3 REGION = -3 }
-			NAT_leyline_monthly_recovery = { RATE = -0.2 } 
+			add_to_variable = { NAT_abyss_pressure = -3 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
+			hidden_effect = {
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+				}
+			}
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.2 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.2 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.2 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.2 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.2 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.2 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.2 tooltip = NAT_regional_base_change_6_tt }
 			add_to_variable = { NAT_sacred_flame = 10 tooltip = NAT_sacred_flame_change_tt }
 			add_to_variable = { NAT_sacred_flame_growth_interval = -30 tooltip = NAT_sacred_flame_growth_interval_change_tt } }
 	}
@@ -1764,7 +2024,21 @@ focus_tree = {
 		x = 21 y = 15
 		prerequisite = { focus = NAT_uw_mil_1 }
 		completion_reward = {
-			NAT_leyline_recovery = { PRESSURE = -10 REGION = -8 }
+			add_to_variable = { NAT_abyss_pressure = -10 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -8 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -8 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			custom_effect_tooltip = NAT_uw_mil_6_tt
 			hidden_effect = {
 				random_list = {
@@ -1777,7 +2051,16 @@ focus_tree = {
 					1 = { set_variable = { nat_regional_corruption^6 = 0 } }
 				}
 			}
-			#set_country_flag = NAT_underground_war_finished
+			custom_effect_tooltip = NAT_xbalanque_return_tt
+			hidden_effect = {
+				NAT_return_xbalanque = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			#country_event = { id = NAT_war_events.2 }
 		}
 	}

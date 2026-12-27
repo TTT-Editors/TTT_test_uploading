@@ -30,7 +30,7 @@ NAT_tribal_council = {
 		icon = GFX_decision_NAT_tribal_gift
 		cost = 0
 		available = {
-			army_experience > 5
+			NOT = { has_army_experience < 5 }
 			check_variable = { NAT_loyalty_canopy < 100 }
 		}
 		complete_effect = {
@@ -43,7 +43,7 @@ NAT_tribal_council = {
 		icon = GFX_decision_NAT_tribal_gift
 		cost = 0
 		available = {
-			air_experience > 5
+			NOT = { has_air_experience < 5 }
 			check_variable = { NAT_loyalty_flower < 100 }
 		}
 		complete_effect = {
@@ -144,25 +144,25 @@ NAT_abyss_pressure = {
 			hidden_effect = {
 				random_list = {
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^0 = 0.1 tooltip = NAT_regional_base_change_0_tt }
+						add_to_variable = { nat_regional_corruption_base_change^0 = 0.25 tooltip = NAT_regional_base_change_0_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^1 = 0.1 tooltip = NAT_regional_base_change_1_tt }
+						add_to_variable = { nat_regional_corruption_base_change^1 = 0.25 tooltip = NAT_regional_base_change_1_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^2 = 0.1 tooltip = NAT_regional_base_change_2_tt }
+						add_to_variable = { nat_regional_corruption_base_change^2 = 0.25 tooltip = NAT_regional_base_change_2_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^3 = 0.1 tooltip = NAT_regional_base_change_3_tt }
+						add_to_variable = { nat_regional_corruption_base_change^3 = 0.25 tooltip = NAT_regional_base_change_3_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^4 = 0.1 tooltip = NAT_regional_base_change_4_tt }
+						add_to_variable = { nat_regional_corruption_base_change^4 = 0.25 tooltip = NAT_regional_base_change_4_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^5 = 0.1 tooltip = NAT_regional_base_change_5_tt }
+						add_to_variable = { nat_regional_corruption_base_change^5 = 0.25 tooltip = NAT_regional_base_change_5_tt }
 					}
 					1 = {
-						add_to_variable = { nat_regional_corruption_base_change^6 = 0.1 tooltip = NAT_regional_base_change_6_tt }
+						add_to_variable = { nat_regional_corruption_base_change^6 = 0.25 tooltip = NAT_regional_base_change_6_tt }
 					}
 				}
 			}
@@ -261,15 +261,29 @@ NAT_abyss_pressure = {
 		complete_effect = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
 			add_manpower = -6000
-			add_to_variable = { nat_regional_corruption_base_change^0 = -0.1 tooltip = NAT_regional_base_change_0_tt }
-			add_to_variable = { nat_regional_corruption_base_change^1 = -0.1 tooltip = NAT_regional_base_change_1_tt }
-			add_to_variable = { nat_regional_corruption_base_change^2 = -0.1 tooltip = NAT_regional_base_change_2_tt }
-			add_to_variable = { nat_regional_corruption_base_change^3 = -0.1 tooltip = NAT_regional_base_change_3_tt }
-			add_to_variable = { nat_regional_corruption_base_change^4 = -0.1 tooltip = NAT_regional_base_change_4_tt }
-			add_to_variable = { nat_regional_corruption_base_change^5 = -0.1 tooltip = NAT_regional_base_change_5_tt }
-			add_to_variable = { nat_regional_corruption_base_change^6 = -0.1 tooltip = NAT_regional_base_change_6_tt }
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.25 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.25 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.25 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.25 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.25 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.25 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.25 tooltip = NAT_regional_base_change_6_tt }
 			#custom_effect_tooltip = NAT_abyss_pressure_minus_6_tt
-			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
+			add_to_variable = { NAT_abyss_pressure = -3 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			if = {
 				limit = { has_country_flag = NAT_uw_mil_4_flag }
 				custom_effect_tooltip = NAT_temp_save_tt
@@ -304,6 +318,20 @@ NAT_abyss_pressure = {
 		available = { check_variable = { NAT_sacred_flame > 5 } }
 		complete_effect = {
 			add_to_variable = { NAT_sacred_flame = -5 tooltip = NAT_sacred_flame_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			if = {
 				limit = { has_country_flag = NAT_uw_ind_5_flag }
 				add_to_variable = { NAT_abyss_pressure = -10 tooltip = NAT_abyss_pressure_change_tt }
@@ -324,7 +352,7 @@ NAT_abyss_pressure = {
 		}
 		complete_effect = {
 			add_fuel = -200000
-			add_to_variable = { NAT_sacred_flame = 2 tooltip = NAT_sacred_flame_change_tt }
+			add_to_variable = { NAT_sacred_flame = 4 tooltip = NAT_sacred_flame_change_tt }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -339,6 +367,20 @@ NAT_abyss_pressure = {
 				popularity = 0.03
 			}
 			add_to_variable = { NAT_abyss_pressure = -7 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -351,6 +393,20 @@ NAT_abyss_pressure = {
 			add_political_power = -30
 			NAT_remove_random_abyss_breach = yes
 			add_to_variable = { NAT_abyss_pressure = -3  tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 			if = {
 				limit = { has_country_flag = NAT_uw_ind_1_flag }
 				add_to_variable = { NAT_sacred_flame = 3 tooltip = NAT_sacred_flame_change_tt }
@@ -360,7 +416,7 @@ NAT_abyss_pressure = {
 	}
 	NAT_draw_leyline_map = {
 		icon = GFX_decision_NAT_abyss_action
-		cost = 100
+		cost = 50
 		days_remove = 120
 		fire_only_once = yes
 		modifier = {
@@ -372,19 +428,19 @@ NAT_abyss_pressure = {
 		}
 		remove_effect = {
 			set_country_flag = NAT_draw_leyline_map_done_flag
-			add_to_variable = { nat_regional_corruption_base_change^0 = -0.3 tooltip = NAT_regional_base_change_0_tt }
-			add_to_variable = { nat_regional_corruption_base_change^1 = -0.3 tooltip = NAT_regional_base_change_1_tt }
-			add_to_variable = { nat_regional_corruption_base_change^2 = -0.3 tooltip = NAT_regional_base_change_2_tt }
-			add_to_variable = { nat_regional_corruption_base_change^3 = -0.3 tooltip = NAT_regional_base_change_3_tt }
-			add_to_variable = { nat_regional_corruption_base_change^4 = -0.3 tooltip = NAT_regional_base_change_4_tt }
-			add_to_variable = { nat_regional_corruption_base_change^5 = -0.3 tooltip = NAT_regional_base_change_5_tt }
-			add_to_variable = { nat_regional_corruption_base_change^6 = -0.3 tooltip = NAT_regional_base_change_6_tt }
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt }
 		}
 		ai_will_do = { factor = 1 }
 	}
 	NAT_remodel_leyline = {
 		icon = GFX_decision_NAT_abyss_action
-		cost = 100
+		cost = 75
 		days_remove = 200
 		fire_only_once = yes
 		modifier = {
@@ -392,25 +448,38 @@ NAT_abyss_pressure = {
 		}
 		available = {
 			has_completed_focus = NAT_eco_machine_makes_machine
-			num_of_factories > 50
 			num_of_civilian_factories_available_for_projects > 10
 			has_country_flag = NAT_night_kingdom_survey_done
 		}
 		remove_effect = {
 			add_to_variable = { NAT_abyss_growth_interval = 4 tooltip = NAT_abyss_growth_interval_change_tt }
-			add_to_variable = { nat_regional_corruption_base_change^0 = -0.2 tooltip = NAT_regional_base_change_0_tt }
-			add_to_variable = { nat_regional_corruption_base_change^1 = -0.2 tooltip = NAT_regional_base_change_1_tt }
-			add_to_variable = { nat_regional_corruption_base_change^2 = -0.2 tooltip = NAT_regional_base_change_2_tt }
-			add_to_variable = { nat_regional_corruption_base_change^3 = -0.2 tooltip = NAT_regional_base_change_3_tt }
-			add_to_variable = { nat_regional_corruption_base_change^4 = -0.2 tooltip = NAT_regional_base_change_4_tt }
-			add_to_variable = { nat_regional_corruption_base_change^5 = -0.2 tooltip = NAT_regional_base_change_5_tt }
-			add_to_variable = { nat_regional_corruption_base_change^6 = -0.2 tooltip = NAT_regional_base_change_6_tt }
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -10 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -10 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
 	NAT_analyze_abyss_patterns = {
 		icon = GFX_decision_NAT_abyss_action
-		cost = 150
+		cost = 75
 		days_remove = 100
 		fire_only_once = yes
 		available = {
@@ -420,14 +489,28 @@ NAT_abyss_pressure = {
 			has_completed_focus = NAT_eco_national_university
 		}
 		remove_effect = {
-			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
-			add_to_variable = { nat_regional_corruption_base_change^0 = -0.2 tooltip = NAT_regional_base_change_0_tt }
-			add_to_variable = { nat_regional_corruption_base_change^1 = -0.2 tooltip = NAT_regional_base_change_1_tt }
-			add_to_variable = { nat_regional_corruption_base_change^2 = -0.2 tooltip = NAT_regional_base_change_2_tt }
-			add_to_variable = { nat_regional_corruption_base_change^3 = -0.2 tooltip = NAT_regional_base_change_3_tt }
-			add_to_variable = { nat_regional_corruption_base_change^4 = -0.2 tooltip = NAT_regional_base_change_4_tt }
-			add_to_variable = { nat_regional_corruption_base_change^5 = -0.2 tooltip = NAT_regional_base_change_5_tt }
-			add_to_variable = { nat_regional_corruption_base_change^6 = -0.2 tooltip = NAT_regional_base_change_6_tt }
+			add_to_variable = { NAT_abyss_growth_interval = 5 tooltip = NAT_abyss_growth_interval_change_tt }
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -440,7 +523,7 @@ NAT_abyss_pressure = {
 			has_completed_focus = NAT_phase2_phlogiston_artillery
 			has_completed_focus = NAT_crisis_heroes_muster
 			has_completed_focus = NAT_eco_tech_benefit
-			has_command_power > 49
+			NOT = { command_power < 50 }
 			has_manpower > 50000
 			has_country_flag = NAT_night_kingdom_survey_done
 		}
@@ -449,11 +532,25 @@ NAT_abyss_pressure = {
 			add_manpower = -50000
 		}
 		remove_effect = {
-			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
+			add_to_variable = { NAT_abyss_growth_interval = 5 tooltip = NAT_abyss_growth_interval_change_tt }
 			add_to_variable = { NAT_sacred_flame_growth_interval = -30 tooltip = NAT_sacred_flame_growth_interval_change_tt }
 			set_country_flag = NAT_has_luanched_counterattack
 			add_to_variable = { NAT_abyss_pressure = -10 tooltip = NAT_abyss_pressure_change_tt }
 			add_to_variable = { nat_regional_corruption^0 = -25 tooltip = NAT_regional_corruption_0_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -12 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -12 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -467,10 +564,8 @@ NAT_abyss_pressure = {
 				has_completed_focus = NAT_phase2_quick_expel
 				has_completed_focus = NAT_phase2_protracted_war
 			}
-			has_political_power > 150
 		}
 		complete_effect = {
-			add_political_power = -150
 			add_to_variable = { NAT_abyss_growth_interval = 30  tooltip = NAT_abyss_growth_interval_change_tt }
 		}
 		ai_will_do = { factor = 100 }
@@ -503,13 +598,6 @@ NAT_abyss_pressure = {
 		}
 		remove_effect = {
 			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
-			add_to_variable = { nat_regional_corruption_base_change^0 = 0.25 tooltip = NAT_regional_base_change_0_tt }
-			add_to_variable = { nat_regional_corruption_base_change^1 = 0.25 tooltip = NAT_regional_base_change_1_tt }
-			add_to_variable = { nat_regional_corruption_base_change^2 = 0.25 tooltip = NAT_regional_base_change_2_tt }
-			add_to_variable = { nat_regional_corruption_base_change^3 = 0.25 tooltip = NAT_regional_base_change_3_tt }
-			add_to_variable = { nat_regional_corruption_base_change^4 = 0.25 tooltip = NAT_regional_base_change_4_tt }
-			add_to_variable = { nat_regional_corruption_base_change^5 = 0.25 tooltip = NAT_regional_base_change_5_tt }
-			add_to_variable = { nat_regional_corruption_base_change^6 = 0.25 tooltip = NAT_regional_base_change_6_tt }
 			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
 		}
 		ai_will_do = { factor = 1 }
@@ -532,22 +620,50 @@ NAT_abyss_pressure = {
 			if = {
 				limit = {
 					has_country_flag = NAT_uw_admin_4_unlocked
-					custom_effect_tooltip = NAT_random_regional_base_change_minus_0_5_tt
-					hidden_effect = {
-						random_list = {
-							1 = { add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt } }
-							1 = { add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt } }
-						}
-					}
-					add_to_variable = { NAT_abyss_pressure = -2 tooltip = NAT_abyss_pressure_change_tt }
 				}
+				effect_tooltip = {
+					set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+				}
+				hidden_effect = {
+					NAT_refresh_abyss_penalties = yes
+					for_loop_effect = {
+						start = 0
+						end = 7
+						value = j
+						add_to_variable = { nat_regional_corruption^j = -3 }
+						clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+						NAT_refresh_leyline_frame = yes
+					}
+				}
+				custom_effect_tooltip = NAT_random_regional_base_change_minus_0_5_tt
+				hidden_effect = {
+					random_list = {
+						1 = { add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt } }
+						1 = { add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt } }
+					}
+				}
+				add_to_variable = { NAT_abyss_pressure = -2 tooltip = NAT_abyss_pressure_change_tt }
 			}
 			else = {
+				effect_tooltip = {
+					set_temp_variable = { modifier_change_tt = -1 tooltip = nat_corruption_all_change_tt }
+				}
+				hidden_effect = {
+					NAT_refresh_abyss_penalties = yes
+					for_loop_effect = {
+						start = 0
+						end = 7
+						value = j
+						add_to_variable = { nat_regional_corruption^j = -1 }
+						clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+						NAT_refresh_leyline_frame = yes
+					}
+				}
 				custom_effect_tooltip = NAT_random_regional_base_change_minus_0_25_tt
 				hidden_effect = {
 					random_list = {
@@ -573,7 +689,7 @@ NAT_abyss_pressure = {
 		days_remove = 30
 		days_re_enable = 150
 		remove_effect = {
-			add_to_variable = { NAT_sacred_flame_growth_interval = -5 tooltip = NAT_sacred_flame_growth_interval_change_tt }
+			add_to_variable = { NAT_sacred_flame_growth_interval = -7 tooltip = NAT_sacred_flame_growth_interval_change_tt }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -586,7 +702,7 @@ NAT_abyss_pressure = {
 		fixed_random_seed = no
 		available = {
 			has_tech = infantry_weapons_2
-			has_command_power > 59
+			NOT = { command_power < 60 }
 		}
 		complete_effect = {
 			add_command_power = -60
@@ -594,16 +710,30 @@ NAT_abyss_pressure = {
 		remove_effect = {
 			custom_effect_tooltip = NAT_random_regional_base_change_minus_0_3_tt
 			random_list = {
-				1 = { add_to_variable = { nat_regional_corruption_base_change^0 = -0.3 tooltip = NAT_regional_base_change_0_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^1 = -0.3 tooltip = NAT_regional_base_change_1_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^2 = -0.3 tooltip = NAT_regional_base_change_2_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^3 = -0.3 tooltip = NAT_regional_base_change_3_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^4 = -0.3 tooltip = NAT_regional_base_change_4_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^5 = -0.3 tooltip = NAT_regional_base_change_5_tt } }
-				1 = { add_to_variable = { nat_regional_corruption_base_change^6 = -0.3 tooltip = NAT_regional_base_change_6_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^0 = -0.5 tooltip = NAT_regional_base_change_0_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^1 = -0.5 tooltip = NAT_regional_base_change_1_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^2 = -0.5 tooltip = NAT_regional_base_change_2_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^3 = -0.5 tooltip = NAT_regional_base_change_3_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^4 = -0.5 tooltip = NAT_regional_base_change_4_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^5 = -0.5 tooltip = NAT_regional_base_change_5_tt } }
+				1 = { add_to_variable = { nat_regional_corruption_base_change^6 = -0.5 tooltip = NAT_regional_base_change_6_tt } }
 			}
 			add_to_variable = { NAT_abyss_pressure = -1 tooltip = NAT_abyss_pressure_change_tt }
 			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -5 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -5 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -631,7 +761,7 @@ NAT_abyss_pressure = {
 				1 = { add_to_variable = { nat_regional_corruption_base_change^5 = -1 tooltip = NAT_regional_base_change_5_tt } }
 				1 = { add_to_variable = { nat_regional_corruption_base_change^6 = -1 tooltip = NAT_regional_base_change_6_tt } }
 			}
-			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
+			add_to_variable = { NAT_abyss_growth_interval = 2 tooltip = NAT_abyss_growth_interval_change_tt }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -937,7 +1067,7 @@ NAT_final_battle_actions = {
 		days_remove = 60
 		days_re_enable = 120
 		available = {
-			army_experience > 39
+			NOT = { has_army_experience < 40 }
 		}
 		complete_effect = {
 			army_experience = -40
@@ -998,13 +1128,26 @@ NAT_post_war_cleanup = {
 		days_re_enable = 30
 		available = {
 			NAT_has_abyss_breach_state = yes
-			has_equipment = { infantry_equipment > 800 }
+			has_equipment = { infantry_equipment > 799 }
 		}
 		complete_effect = {
-			add_political_power = -25
 			add_equipment_to_stockpile = { type = infantry_equipment amount = -800 }
 			NAT_remove_random_abyss_breach = yes
-			NAT_leyline_recovery = { PRESSURE = -6 REGION = -4 }
+			add_to_variable = { NAT_abyss_pressure = -6 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -4 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -4 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1014,12 +1157,26 @@ NAT_post_war_cleanup = {
 		days_re_enable = 30
 		available = {
 			NAT_has_abyss_breach_state = yes
-			has_command_power > 25
+			NOT = { command_power < 25 }
 		}
 		complete_effect = {
 			add_command_power = -25
 			NAT_remove_random_abyss_breach = yes
-			NAT_leyline_recovery = { PRESSURE = -4 REGION = -3 }
+			add_to_variable = { NAT_abyss_pressure = -4 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -1029,13 +1186,39 @@ NAT_post_war_cleanup = {
 		days_re_enable = 15
 		available = {
 			NAT_has_abyss_breach_state = yes
-			has_political_power > 75
 		}
 		complete_effect = {
-			add_political_power = -75
 			NAT_remove_random_abyss_breach = yes
-			NAT_leyline_recovery = { PRESSURE = -5 REGION = -3 }
-			NAT_leyline_monthly_recovery = { RATE = -0.1 }
+			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
+			effect_tooltip = {
+				set_temp_variable = { modifier_change_tt = -3 tooltip = nat_corruption_all_change_tt }
+			}
+			hidden_effect = {
+				NAT_refresh_abyss_penalties = yes
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					add_to_variable = { nat_regional_corruption^j = -3 }
+					clamp_variable = { var = nat_regional_corruption^j min = 0 max = 100 }
+					NAT_refresh_leyline_frame = yes
+				}
+			}
+			hidden_effect = {
+				for_loop_effect = {
+					start = 0
+					end = 7
+					value = j
+					clamp_variable = { var = nat_regional_corruption_base_change^j min = -100 max = 0 }
+				}
+			}
+			add_to_variable = { nat_regional_corruption_base_change^0 = -0.1 tooltip = NAT_regional_base_change_0_tt }
+			add_to_variable = { nat_regional_corruption_base_change^1 = -0.1 tooltip = NAT_regional_base_change_1_tt }
+			add_to_variable = { nat_regional_corruption_base_change^2 = -0.1 tooltip = NAT_regional_base_change_2_tt }
+			add_to_variable = { nat_regional_corruption_base_change^3 = -0.1 tooltip = NAT_regional_base_change_3_tt }
+			add_to_variable = { nat_regional_corruption_base_change^4 = -0.1 tooltip = NAT_regional_base_change_4_tt }
+			add_to_variable = { nat_regional_corruption_base_change^5 = -0.1 tooltip = NAT_regional_base_change_5_tt }
+			add_to_variable = { nat_regional_corruption_base_change^6 = -0.1 tooltip = NAT_regional_base_change_6_tt }
 		}
 		ai_will_do = { factor = 1 }
 	}

@@ -110,6 +110,20 @@ NAT_abyss_pressure = {
 			set_global_flag = NAT_abyss_natural_growth_stopped
 			#country_event = { id = NAT_war_events.100 }
 			activate_mission = NAT_storm_clock
+			if = {
+				limit = { check_variable = { NAT_abyss_pressure > 75 } }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+			}
+			if = {
+				limit = { check_variable = { NAT_abyss_pressure > 50 } }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+				hidden_effect = { NAT_spawn_random_abyss_breach = yes }
+			}
 		}
 	}
 	
@@ -255,6 +269,15 @@ NAT_abyss_pressure = {
 		cost = 25
 		days_re_enable = 270
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			has_equipment = { infantry_equipment > 2999 }
 			has_manpower > 5999
 		}
@@ -296,13 +319,25 @@ NAT_abyss_pressure = {
 		icon = GFX_decision_NAT_abyss_action
 		cost = 50
 		days_re_enable = 360
-		available = { check_variable = { NAT_loyalty_nightwind > 5 } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
+			check_variable = { NAT_loyalty_nightwind > 5 }
+		}
 		complete_effect = {
 			add_political_power = -50
 			#custom_effect_tooltip = NAT_abyss_pressure_minus_8_tt
 			add_to_variable = { NAT_loyalty_nightwind = -5  tooltip = NAT_loyalty_nightwind_change_tt }
 			add_to_variable = { NAT_abyss_pressure = -4 tooltip = NAT_abyss_pressure_change_tt }
 			#add_to_variable = { NAT_abyss_pressure = -8 }
+			hidden_effect = { NAT_refresh_abyss_penalties = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -315,7 +350,18 @@ NAT_abyss_pressure = {
 			NOT = { has_global_flag = NAT_final_battle_over }
 			has_global_flag = NAT_fire_god_revived
 		}
-		available = { check_variable = { NAT_sacred_flame > 5 } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
+			check_variable = { NAT_sacred_flame > 5 }
+		}
 		complete_effect = {
 			add_to_variable = { NAT_sacred_flame = -5 tooltip = NAT_sacred_flame_change_tt }
 			effect_tooltip = {
@@ -339,6 +385,7 @@ NAT_abyss_pressure = {
 			else = {
 				add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
 			}
+			hidden_effect = { NAT_refresh_abyss_penalties = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -360,7 +407,18 @@ NAT_abyss_pressure = {
 		icon = GFX_decision_NAT_abyss_action
 		cost = 0
 		days_re_enable = 90
-		available = { has_country_flag = NAT_capitano_arrived }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
+			has_country_flag = NAT_capitano_arrived
+		}
 		complete_effect = {
 			add_popularity = {
 				ideology = national_socialism
@@ -388,7 +446,18 @@ NAT_abyss_pressure = {
 		icon = GFX_decision_NAT_abyss_action
 		cost = 30
 		days_re_enable = 30
-		available = { NAT_has_abyss_breach_state = yes }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
+			NAT_has_abyss_breach_state = yes
+		}
 		complete_effect = {
 			add_political_power = -30
 			NAT_remove_random_abyss_breach = yes
@@ -578,6 +647,15 @@ NAT_abyss_pressure = {
 		days_remove = 180
 		days_re_enable = 180
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			has_equipment = { infantry_equipment > 1000 }
 		}
 		complete_effect = {
@@ -599,6 +677,7 @@ NAT_abyss_pressure = {
 		remove_effect = {
 			add_to_variable = { NAT_abyss_pressure = -5 tooltip = NAT_abyss_pressure_change_tt }
 			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
+			hidden_effect = { NAT_refresh_abyss_penalties = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -610,6 +689,15 @@ NAT_abyss_pressure = {
 		days_re_enable = 60
 		fixed_random_seed = no
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			has_equipment = { infantry_equipment > 500 }
 			has_equipment = { support_equipment > 20 }
 		}
@@ -679,6 +767,7 @@ NAT_abyss_pressure = {
 				add_to_variable = { NAT_abyss_pressure = -1 tooltip = NAT_abyss_pressure_change_tt }
 			}
 			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
+			hidden_effect = { NAT_refresh_abyss_penalties = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -701,6 +790,15 @@ NAT_abyss_pressure = {
 		days_re_enable = 45
 		fixed_random_seed = no
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			has_tech = infantry_weapons_2
 			NOT = { command_power < 60 }
 		}
@@ -745,6 +843,15 @@ NAT_abyss_pressure = {
 		days_re_enable = 180
 		fixed_random_seed = no
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			num_of_civilian_factories_available_for_projects > 5
 		}
 		modifier = {
@@ -771,6 +878,17 @@ NAT_abyss_pressure = {
 		cost = 75
 		days_remove = 90
 		days_re_enable = 270
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
+		}
 		complete_effect = {
 			add_to_variable = { NAT_loyalty_echoes = -10 tooltip = NAT_loyalty_echoes_change_tt }
 			add_to_variable = { NAT_loyalty_springs = -10 tooltip = NAT_loyalty_springs_change_tt }
@@ -789,6 +907,7 @@ NAT_abyss_pressure = {
 			add_to_variable = { nat_regional_corruption_base_change^5 = -0.1 tooltip = NAT_regional_base_change_5_tt }
 			add_to_variable = { nat_regional_corruption_base_change^6 = -0.1 tooltip = NAT_regional_base_change_6_tt }
 			add_to_variable = { NAT_abyss_growth_interval = 1 tooltip = NAT_abyss_growth_interval_change_tt }
+			hidden_effect = { NAT_refresh_abyss_penalties = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -799,6 +918,15 @@ NAT_abyss_pressure = {
 		days_remove = 120
 		days_re_enable = 240
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = NAT_black_sun_purge_tt
+				OR = {
+					has_global_flag = NAT_abyss_country_spawned
+					NAB = { exists = yes }
+					has_global_flag = NAT_abyss_defeated
+					check_variable = { NAT_abyss_pressure > 0 }
+				}
+			}
 			has_country_flag = NAT_capitano_arrived
 		}
 		modifier = {

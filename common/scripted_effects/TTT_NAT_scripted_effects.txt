@@ -177,7 +177,27 @@ NAT_spawn_natlan_abyss = {
 			ideology = hive_mind_subtype
 		}
 	}
-	set_global_flag = NAT_abyss_country_spawned
+	# 在纳塔作用域按爆发前的全国侵蚀判档，仅结算一次。
+	if = {
+		limit = {
+			NAB = { exists = yes }
+			NOT = { has_global_flag = NAT_abyss_country_spawned }
+		}
+		if = {
+			limit = { check_variable = { NAT_abyss_pressure > 70 } }
+			NAB = { add_timed_idea = { idea = NAB_black_sun_3 days = 360 } }
+		}
+		else_if = {
+			limit = { check_variable = { NAT_abyss_pressure > 40 } }
+			NAB = { add_timed_idea = { idea = NAB_black_sun_2 days = 270 } }
+		}
+		else = {
+			NAB = { add_timed_idea = { idea = NAB_black_sun_1 days = 180 } }
+		}
+		multiply_variable = { var = NAT_abyss_pressure value = 0.5 }
+		NAT_refresh_abyss_penalties = yes
+		set_global_flag = NAT_abyss_country_spawned
+	}
 	news_event = { id = NAT_news_events.20 }
 }
 
@@ -195,6 +215,11 @@ NAT_spawn_abyss_army = {
 			infantry = { x = 0 y = 2 }
 			infantry = { x = 1 y = 2 }
 			infantry = { x = 2 y = 2 }
+		}
+	
+		support = {
+			engineer = { x = 0 y = 0 }
+			artillery = { x = 0 y = 1 }
 		}
 	}
 	division_template = {
@@ -224,7 +249,7 @@ NAT_spawn_abyss_army = {
 			division = "division_template = \"Abyss Guard\" start_experience_factor = 0.3"
 			owner = NAB
 			allow_spawning_on_enemy_provs = yes
-			count = 12
+			count = 16
 		}
 	}
 	every_owned_state = {

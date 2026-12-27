@@ -146,6 +146,8 @@ NAT_spawn_natlan_abyss = {
 			last_election = "1999.4.1"
 			election_frequency = 48
 		}
+		add_offsite_building = { type = industrial_complex level = 4 }
+		add_offsite_building = { type = arms_factory level = 4 }
 		set_popularities = { hive_mind = 100 }
 		set_stability = 0.70
 		set_war_support = 1.00
@@ -196,6 +198,17 @@ NAT_spawn_abyss_army = {
 		}
 	}
 	division_template = {
+		name = "Abyss Guard"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 2 }
+		}
+	}
+	division_template = {
 		name = "Abyss Cavalry"
 		regiments = {
 			cavalry = { x = 0 y = 0 }
@@ -204,6 +217,14 @@ NAT_spawn_abyss_army = {
 			cavalry = { x = 1 y = 1 }
 			cavalry = { x = 0 y = 2 }
 			cavalry = { x = 1 y = 2 }
+		}
+	}
+	capital_scope = {
+		create_unit = {
+			division = "division_template = \"Abyss Guard\" start_experience_factor = 0.3"
+			owner = NAB
+			allow_spawning_on_enemy_provs = yes
+			count = 12
 		}
 	}
 	every_owned_state = {
